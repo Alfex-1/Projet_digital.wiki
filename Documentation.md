@@ -13,8 +13,14 @@ https://www.statsmodels.org/stable/generated/statsmodels.miscmodels.ordinal_mode
 
 - Interfaces :
 
-* V1_formulaire -> Mise en place d'un formulaire avec 3 entrées + nom du produit 
-* V2_formulaire -> Formulaire d'entrée avec les variables sélectionnées / Lien VBA - Python / Création du dashboard pour la partie résultat 
+* V1_formulaire -> Mise en place d'un formulaire avec 4 entrées composés de textBox et de label permettant d'entrer le nom du produit et 3 valeurs au choix, avec bouton de validation et fermeture du formulaire. 
+
+* V2_formulaire -> Formulaire d'entrée avec les variables sélectionnées / Lien VBA - Python / Création du dashboard pour la partie résultat.
+On reprend ici le principe de TextBox et label qu'on renomme selon le nom des variables, par exemple la variable énergie aura le label : label_energie et la textBox suivante : TextBox_energie. L'intérêt est de comprendre l'utilisation de ces variables dans le code VBA. Ensuite lors du traitement, on range les valeurs des textBox à la fois dans un historique et en même dans des variables types numériques qui seront envoyés sur Python. Après sur python, on recevra donc une réponse, objectif prévu pour la V3. 
+
 * V3_formulaire -> Fusion des 3 étapes de la V2, lien créer entre l'entrée, l'envoie sur python et le retours sur VBA de notre réponse, puis de la sortie sur le dashboard, avec création d'un historique. 
+L'idée reste basé sur le principe de la V2 pour les variables en VBA, nous avons commencé à rajouter une sécurité pour vérifier la valeur d'une entrée. En effet, Python n'accepte que le format "0.0" et non "0,0" sinon ça ne marche pas. Donc, pour l'instant, seul la variable énergie est vérifié donc si on rentre une valeur incorrecte, alors un MesssageBox nous alerte et nous devons resaisir une nouvelle valeur sous le bon format. Cette idée sera appliqué sur l'ensemble des variables quand nous serons au sprint 5. 
+La structure du code VBA a été revu pour présenter chaque étape du formulaire, une première partie sur la mise en place du calcul du nutri-score avec le lien python (envoie & réponse), et une seconde partie sur les mises en forme du circulaire (sécurité concernant la nature de la valeur entrée par exempele). 
+
 * V4_formulaire -> Catégorie consommateur & producteur créé 
 * V5_formulaire -> Ajout sécurité et finition 
