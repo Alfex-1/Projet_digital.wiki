@@ -6,8 +6,10 @@
 - Algo : D'abord, on effectue une sélection de variables pour une réduction de dimension. Pour cela, on se base sur les critères AIC | BIC. On entraîne ensuite notre modèle de régression ordinale sur ces nouvelles variables et on enregistre les paramètres du modèle dans un format pickle pour une utilisation ultérieure.
 Selon les erreurs obtenues, on adopte finalement le modèle de base (prenant toutes les variables) qui sera principalement utilisé par les producteurs.
 
-
-
+https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+https://en.wikipedia.org/wiki/Ordinal_regression
+https://www.statsmodels.org/dev/examples/notebooks/generated/ordinal_regression.html#Logit-ordinal-regression
+https://www.statsmodels.org/stable/generated/statsmodels.miscmodels.ordinal_model.OrderedModel.html
 
 - Interfaces :
 
