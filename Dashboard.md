@@ -8,4 +8,15 @@ Pour créer ce graphique dans Excel, nous avons fusionné deux types de graphiqu
 
 ### Sprint 3
 
+Pour ce sprint, nous avons voulu réaliser un premier prototype de ce à quoi ressemblera le tableau de bord final.
+
+
+![Capture d’écran 2023-11-08 à 19 17 13](https://github.com/Alfex-1/Projet_digital/assets/147915783/59d913c3-0d0d-4d51-abf6-c01b5ff13794)
+ 
+
+Éléments composant le dashboard :
+* **Nutri-score :** Graphique ‘jauge’ réalisé pour le sprint 2. Le résultat est accompagné d’un commentaire encourageant le consommateur à continuer si on a un bon nutri-score. Si au contraire on obtient un mauvais score, le commentaire invitera le consommateur à consommer avec modération.
+* **Classes :** Graphique circulaire affichant les pourcentages d’appartenance aux classes ‘A,B,C,D,E’. Un tel graphique a pour but de mettre en avant si le résultat obtenue est nette ou non. Dans l’exemple ci-dessus, il y a 80% de chance que le résultat soit A. Nous sommes donc quasiment persuadé du résultat que nous avançons. En revanche, il se peut que nous ayons des résultats serrés comme 53% pour A contre 47% pour B. Le résultat affiché sera A mais le client sera informé qu’il existe des chances que nous nous trompons et que ce produit peut être B. 
+* **Classement :** Top 3 des nutriments expliquant le plus le nutri-score. Ce classement permet de savoir quels nutriments influencent le plus le résultat. Ainsi, le consommateur sait ce qu’il doit limiter ou non pour améliorer son score. Le classement affiché dans l’exemple n’est pas réelle, nous n’avons pas encore cherché ce résultat.
+* **Sucre/Sel :** Donne l’équivalent du taux de sucre et de sel en une unité visuelle. Dans cette exemple nous avons sucre et sel car ce sont les deux premiers de notre classement précédent. Nous verrons à changer les nutriments mis en avant selon notre classement réelle.
 
