@@ -36,8 +36,8 @@ La relation python vba s'effectue selon le processus suivant :
 2. Les données saisies sont stockées dans des variables VBA pour une manipulation ultérieure.
 3. Ces variables VBA sont utilisées pour créer une structure de données JSON (format {"clé": valeur}).
 4. Une API Python a été développée pour réaliser la prédiction du Nutriscore. Cette API est hébergée à l'adresse http://kpcarlos.pythonanywhere.com/test/.
-* Le script de l'API décharge les deux modèle python contenu dans le pickle
-* Puis récupère les données issus de la requête recu
+* Le script de l'API décharge les deux modèles python contenus dans le pickle
+* Puis récupère les données issus de la requête recue
 * Effectue la prédiction
 * Recode le label correspondant à la valeur prédicte
 * Enfin le label est retourné par l'api
