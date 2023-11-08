@@ -24,3 +24,27 @@ La structure du code VBA a été revu pour présenter chaque étape du formulair
 
 * V4_formulaire -> Catégorie consommateur & producteur créé 
 * V5_formulaire -> Ajout sécurité et finition 
+
+
+## Présentation du process de la liaison VBA-PYTHON
+Nous souhaitons intégrer VBA (Visual Basic for Applications) et Python pour automatiser la prédiction du Nutriscore à partir de données saisies par les utilisateurs dans un formulaire Excel. L'objectif est de fournir une solution permettant d'évaluer et d'afficher le Nutriscore en temps réel en se basant sur un modèle de prédiction Python.
+
+### Fonctionnement 
+La relation python vba s'effectue selon le processus suivant :
+
+1. Les utilisateurs saisissent des données dans un formulaire Excel.
+2. Les données saisies sont stockées dans des variables VBA pour une manipulation ultérieure.
+3. Ces variables VBA sont utilisées pour créer une structure de données JSON (format {"clé": valeur}).
+4. Une API Python a été développée pour réaliser la prédiction du Nutriscore. Cette API est hébergée à l'adresse http://kpcarlos.pythonanywhere.com/test/.
+* Le script de l'API décharge les deux modèle python contenu dans le pickle
+* Puis récupère les données issus de la requête recu
+* Effectue la prédiction
+* Recode le label correspondant à la valeur prédicte
+* Enfin le label est retourné par l'api
+5. Les données au format JSON sont envoyées à cette API Python pour effectuer la prédiction.
+6. L'API Python renvoie une réponse au format JSON contenant la valeur prédite du Nutriscore.
+7. Une fonction appelée "jsonconverter" est utilisée pour interpréter le format JSON retourné et extraire la valeur du Nutriscore prédit.
+
+### Configuration Requise
+- Microsoft Excel
+- Reference VBA project Microsoft scripting Runtime
