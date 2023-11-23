@@ -61,11 +61,10 @@ La relation python vba s'effectue selon le processus suivant :
 4. Une API Python a été développée pour réaliser la prédiction du Nutriscore. Cette API est hébergée à l'adresse http://kpcarlos.pythonanywhere.com/test/.
 * Le script de l'API décharge les deux modèles python contenus dans le pickle
 * Puis récupère les données issus de la requête recue
-* Effectue la prédiction
-* Recode le label correspondant à la valeur prédicte
-* Enfin le label est retourné par l'api
+* Effectue la prédiction des probabilité d'appartenance à chaque groupe
+* Enfin ces probabiltés sont stocké dans des variables et mis au format json pour être retourné à Excel par l'api
 5. Les données au format JSON sont envoyées à cette API Python pour effectuer la prédiction.
-6. L'API Python renvoie une réponse au format JSON contenant la valeur prédite du Nutriscore.
+6. L'API Python renvoie une réponse au format JSON contenant les probabilité d'appartenance à chaque groupe de Nutriscore.
 7. Une fonction appelée "jsonconverter" est utilisée pour interpréter le format JSON retourné et extraire la valeur du Nutriscore prédit.
 
 ### Configuration Requise
