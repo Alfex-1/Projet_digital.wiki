@@ -11,6 +11,28 @@ https://en.wikipedia.org/wiki/Ordinal_regression
 https://www.statsmodels.org/dev/examples/notebooks/generated/ordinal_regression.html#Logit-ordinal-regression
 https://www.statsmodels.org/stable/generated/statsmodels.miscmodels.ordinal_model.OrderedModel.html
 
+
+## Régression Logistique Ordinale et Probit Ordonnée
+
+La régression logistique ordinale ou probit ordonnée vise à modéliser une variable avec J valeurs alternatives ordonnées en fonction de variables explicatives. Dans ce cadre, l'ordre des valeurs revêt une importance cruciale, mais les écarts entre ces valeurs ne sont pas pris en compte. La différence fondamentale entre le modèle logit et le modèle probit réside dans les fonctions symétriques et sigmoïdes utilisées pour lier les probabilités *p* aux variables explicatives. Le modèle logit utilise la fonction logistique, tandis que le modèle probit repose sur la fonction de répartition de la loi normale standard.
+
+### Résolution et Algorithmes Itératifs
+
+La résolution de la régression logistique ou probit nécessite des algorithmes itératifs tels que Newton-Raphson, le gradient conjugué ou la méthode de Basin-hopping, étant donné l'absence de solution analytique.
+
+### Comparaison des Modèles Logit et Probit
+
+Une comparaison entre les modèles logit et probit met en évidence deux limitations de l'approche probit par rapport au modèle logit : une base théorique complexe et une hypothèse de normalité souvent trop contraignante dans les applications économétriques.
+
+### Maximisation de la Log-Vraisemblance
+
+Lors de la maximisation de la log-vraisemblance, les algorithmes itératifs convergent vers l'estimateur du maximum de vraisemblance, éliminant le risque de convergence vers un maximum local. Cependant, des problèmes peuvent survenir lorsque les modalités de *Y* sont parfaitement séparées selon les valeurs de *X*. Si les données sont complètement ou quasi-complètement séparées, l'estimateur du maximum de vraisemblance n'existe pas. Dans la plupart des cas concrets, les données ne sont généralement pas séparées, justifiant l'utilisation d'algorithmes itératifs pour converger vers l'estimateur du maximum de vraisemblance.
+
+### Implémentation des Modèles
+
+Nous avons implémenté un modèle logit ordonné en utilisant l'algorithme itératif de Basin-hopping, étant le seul à converger vers les vraies valeurs des paramètres, bien que son coût en temps de calcul soit significatif. Pour surmonter cette contrainte, nous avons exploré une alternative pour la sélection de variables. Nous avons opté pour un modèle probit obtenu avec l'algorithme itératif de Broyden-Fletcher-Goldfarb-Shanno, présentant des paramètres similaires à notre modèle de base. Bien que ce modèle n'ait pas convergé, il a fourni des indicateurs AIC et BIC du modèle. Nous avons ensuite procédé à une sélection de variables par recherche backward pour minimiser les critères AIC et BIC. Enfin, pour les deux modèles obtenus selon chaque critère, nous avons évalué l'erreur théorique de classification par validation croisée k-fold avec k=5.
+
+
 - Interfaces :
 
 * V1_formulaire -> Mise en place d'un formulaire avec 4 entrées composés de textBox et de label permettant d'entrer le nom du produit et 3 valeurs au choix, avec bouton de validation et fermeture du formulaire. 
