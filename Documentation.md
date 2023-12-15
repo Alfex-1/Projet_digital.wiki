@@ -68,6 +68,8 @@ La relation python vba s'effectue selon le processus suivant :
 6. L'API Python renvoie une réponse au format JSON contenant les probabilité d'appartenance à chaque groupe de Nutriscore.
 7. Une fonction appelée "jsonconverter" est utilisée pour interpréter le format JSON retourné et extraire la valeur du Nutriscore prédit.
 
+L'API  est structurée de manière à être réutilisable pour d'autres projets . Pour garantir son bon fonctionnement, chaque requête doit respecter une structure spécifique, avec tous les arguments correctement renseignés. Dans cette structure, l'argument clé est "C", qui permet de définir le type de modèle à utiliser. Plus précisément, une valeur de "C" égale à 10 indique que le modèle consommateur doit être appliqué. En revanche, toute autre valeur de "C" signifie que le modèle producteur sera utilisé.
+
 ### Configuration Requise
 - Microsoft Excel
 - Reference VBA project Microsoft scripting Runtime
